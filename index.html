@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#3b6fe0">
+  <title>Alpha Layer</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/kid.css">
+  <link rel="stylesheet" href="css/parent.css">
+</head>
+<body>
+  <div id="app">
+    <noscript><p class="al-fatal">Alpha Layer needs JavaScript turned on.</p></noscript>
+  </div>
+
+  <!-- Load order (DESIGN.md §2): core, then ui/common, ui/kid, ui/parent, app. Classic scripts only. -->
+  <script src="js/core/util.js"></script>
+  <script src="js/core/hash.js"></script>
+  <script src="js/core/schema.js"></script>
+  <script src="js/core/rules.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/ui/common.js"></script>
+  <script src="js/ui/kid.js"></script>
+  <script src="js/ui/parent.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

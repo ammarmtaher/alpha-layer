@@ -1,0 +1,266 @@
+/* Alpha Layer — base.css: reset, variables, buttons, PIN pad, dialog, toast, banner, placeholders.
+ * Kid screens add css/kid.css (.kid-*), parent screens add css/parent.css (.par-*).
+ * Touch-first: every control is at least --tap (64px); nothing depends on hover. */
+
+/* ------------------------------------------------------------ variables */
+:root {
+  --tap: 64px;                 /* minimum touch target */
+  --font-size: 20px;           /* base font */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif,
+          "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+
+  --c-bg: #f6f4ee;
+  --c-surface: #ffffff;
+  --c-text: #1f2430;
+  --c-muted: #5d6475;
+  --c-border: #d9d5ca;
+
+  --c-primary: #3b6fe0;
+  --c-primary-dark: #2a55b8;
+  --c-on-primary: #ffffff;
+  --c-success: #2e9d5b;        /* complete / done (green) */
+  --c-success-bg: #e2f5e9;
+  --c-warning: #d98a00;        /* partial (amber) */
+  --c-warning-bg: #fff1d6;
+  --c-danger: #d2423b;         /* missed / stop (red) */
+  --c-danger-bg: #fde5e3;
+  --c-info: #3b6fe0;           /* pending (blue outline) */
+  --c-off: #c9c6bf;            /* off (grey) */
+  --c-focus: #ffb300;
+
+  --radius: 18px;
+  --radius-sm: 12px;
+  --gap: 16px;
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.06);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ------------------------------------------------------------ reset */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font);
+  font-size: var(--font-size);
+  line-height: 1.4;
+  color: var(--c-text);
+  background: var(--c-bg);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+h1 { font-size: 1.6em; line-height: 1.2; }
+h2 { font-size: 1.3em; line-height: 1.25; }
+h3 { font-size: 1.1em; }
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+a { color: var(--c-primary-dark); }
+[hidden] { display: none !important; }
+
+:focus { outline: none; }
+:focus-visible { outline: 4px solid var(--c-focus); outline-offset: 2px; }
+
+/* Form fields: big and easy to tap */
+input[type="text"], input[type="number"], input[type="url"], input[type="password"],
+input[type="date"], input[type="search"], input:not([type]), select, textarea {
+  min-height: var(--tap);
+  padding: 12px 16px;
+  border: 2px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  background: var(--c-surface);
+  max-width: 100%;
+}
+textarea { min-height: calc(var(--tap) * 2); resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--c-primary); }
+input[type="checkbox"], input[type="radio"] { width: 32px; height: 32px; margin: 16px; accent-color: var(--c-primary); }
+label { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); }
+
+/* ------------------------------------------------------------ app shell */
+#app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.al-screen-host { flex: 1; display: flex; flex-direction: column; }
+.al-screen {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: calc(var(--gap) + var(--safe-top)) var(--gap) calc(var(--gap) + var(--safe-bottom));
+}
+
+.al-banner {
+  padding: 12px var(--gap);
+  padding-top: calc(12px + var(--safe-top));
+  text-align: center;
+  font-weight: 600;
+}
+.al-banner-warn { background: var(--c-warning-bg); color: #6b4500; border-bottom: 2px solid var(--c-warning); }
+
+.al-fatal { padding: 32px var(--gap); text-align: center; font-size: 1.1em; }
+
+.al-placeholder {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--gap); min-height: 60vh; text-align: center;
+}
+.al-placeholder-emoji { font-size: 96px; line-height: 1; }
+.al-placeholder p { color: var(--c-muted); }
+
+/* Small layout helpers the UI files may use */
+.al-row { display: flex; flex-wrap: wrap; gap: var(--gap); align-items: center; justify-content: center; }
+.al-stack { display: flex; flex-direction: column; gap: var(--gap); }
+.al-card { background: var(--c-surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--gap); }
+.al-muted { color: var(--c-muted); }
+
+/* ------------------------------------------------------------ buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 12px 28px;
+  border: 3px solid transparent;
+  border-radius: var(--radius);
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.08s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:active:not(:disabled) { transform: scale(0.96); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.btn-primary { background: var(--c-primary); color: var(--c-on-primary); box-shadow: 0 4px 0 var(--c-primary-dark); }
+.btn-primary:active:not(:disabled) { background: var(--c-primary-dark); box-shadow: 0 1px 0 var(--c-primary-dark); }
+.btn-secondary { background: var(--c-surface); color: var(--c-text); border-color: var(--c-border); }
+.btn-secondary:active:not(:disabled) { background: #ecebe6; }
+.btn-success { background: var(--c-success); color: #fff; box-shadow: 0 4px 0 #1f7343; }
+.btn-danger { background: var(--c-surface); color: var(--c-danger); border-color: var(--c-danger); }
+.btn-danger:active:not(:disabled) { background: var(--c-danger-bg); }
+
+.btn-big { min-height: 88px; padding: 16px 40px; font-size: 1.3em; border-radius: 24px; }
+.btn-block { display: flex; width: 100%; }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover:not(:disabled) { background: var(--c-primary-dark); }
+  .btn-secondary:hover:not(:disabled) { border-color: var(--c-muted); }
+}
+
+/* ------------------------------------------------------------ PIN pad */
+.pinpad {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+.pinpad-title { font-size: 1.2em; font-weight: 700; text-align: center; }
+.pinpad-dots { display: flex; gap: 18px; justify-content: center; min-height: 28px; }
+.pinpad-dot {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 3px solid var(--c-primary);
+  background: transparent;
+  transition: background-color 0.1s ease;
+}
+.pinpad-dot.is-filled { background: var(--c-primary); }
+.pinpad-msg { min-height: 1.5em; font-weight: 700; color: var(--c-danger); text-align: center; }
+.pinpad.is-locked .pinpad-msg { color: var(--c-warning); }
+.pinpad-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.pinpad-keys {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(var(--tap), 1fr));
+  gap: 12px;
+  width: 100%;
+}
+.pinpad-key {
+  min-height: 72px;
+  min-width: var(--tap);
+  border: 2px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  font-size: 1.5em;
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--c-border);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pinpad-key:active:not(:disabled) { background: #ecebe6; transform: translateY(2px); box-shadow: 0 1px 0 var(--c-border); }
+.pinpad-key:disabled { opacity: 0.45; cursor: not-allowed; }
+.pinpad-key-fn { font-size: 1em; color: var(--c-muted); }
+.pinpad-actions { display: flex; gap: 12px; width: 100%; }
+.pinpad-actions .btn { flex: 1; }
+.pinpad.is-busy .pinpad-submit { opacity: 0.6; }
+
+/* Short landscape screens: a wider, flatter pad */
+@media (orientation: landscape) and (max-height: 560px) {
+  .pinpad { max-width: 520px; gap: 8px; }
+  .pinpad-keys { grid-template-columns: repeat(6, minmax(var(--tap), 1fr)); gap: 8px; }
+  .pinpad-key { min-height: var(--tap); }
+}
+
+/* ------------------------------------------------------------ dialog */
+.al-dialog-backdrop {
+  position: fixed; inset: 0;
+  z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--gap);
+  background: rgba(20, 24, 34, 0.55);
+  animation: al-fade 0.15s ease-out;
+}
+.al-dialog {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - 2 * var(--gap));
+  overflow: auto;
+  padding: 28px 24px 24px;
+  background: var(--c-surface);
+  border-radius: 24px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  animation: al-pop 0.15s ease-out;
+}
+.al-dialog-message { font-size: 1.25em; font-weight: 700; margin-bottom: 24px; }
+.al-dialog-actions { display: flex; flex-direction: column; gap: 12px; }
+.al-dialog-actions .btn { width: 100%; }
+@media (min-width: 560px) {
+  .al-dialog-actions:not(.al-dialog-actions-default-cancel) { flex-direction: row-reverse; }
+  .al-dialog-actions:not(.al-dialog-actions-default-cancel) .btn { flex: 1; }
+}
+
+/* ------------------------------------------------------------ toast */
+.al-toast-region {
+  position: fixed;
+  left: 0; right: 0;
+  bottom: calc(var(--gap) + var(--safe-bottom));
+  z-index: 1100;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 0 var(--gap);
+  pointer-events: none;
+}
+.al-toast {
+  pointer-events: auto;
+  max-width: 560px;
+  min-height: var(--tap);
+  display: flex; align-items: center; justify-content: center;
+  padding: 14px 24px;
+  border-radius: var(--radius);
+  background: #262b38;
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: var(--shadow);
+  animation: al-rise 0.2s ease-out;
+}
+
+/* ------------------------------------------------------------ motion */
+@keyframes al-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes al-pop { from { transform: scale(0.94); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes al-rise { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

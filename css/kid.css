@@ -1,0 +1,203 @@
+/* Alpha Layer — kid.css: kid screens K1–K5 (DESIGN.md §7). Every class uses the .kid- prefix.
+ * Big emoji, little text, every control >= var(--tap) (64px). Colour plus icon for each status. */
+
+.kid-screen {
+  display: flex; flex-direction: column; gap: 20px;
+  --kid-todo: var(--c-primary);
+  --kid-run: var(--c-warning);
+  --kid-wait: #8a56d8;
+  --kid-wait-bg: #efe6fc;
+  --kid-done: var(--c-success);
+}
+
+.kid-title { text-align: center; font-size: clamp(1.6em, 5vw, 2.4em); margin: 8px 0 4px; }
+.kid-subtitle { font-size: 1.2em; margin-bottom: 12px; }
+
+/* ------------------------------------------------------------ top bar */
+.kid-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.kid-back { font-size: 1.6em; padding: 8px 18px; }
+.kid-bar-who { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.kid-bar-avatar { font-size: 52px; line-height: 1; }
+.kid-bar-name { font-size: 1.5em; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kid-bar-chips { display: flex; gap: 10px; }
+.kid-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: var(--tap); padding: 8px 18px;
+  border-radius: 999px; background: var(--c-surface); box-shadow: var(--shadow);
+  font-size: 1.4em; font-weight: 800;
+}
+.kid-chip-emoji { font-size: 1.1em; line-height: 1; }
+.kid-chip-points { color: #7a5600; background: #fff6d8; }
+.kid-chip-note { font-size: 0.6em; font-weight: 700; color: #8a6a1f; white-space: nowrap; }
+.kid-chip-streak.is-hot { color: #b3420f; background: #ffe7da; }
+.kid-chip-streak.is-cold { color: var(--c-muted); }
+.kid-chip-streak.is-cold .kid-chip-emoji { filter: grayscale(1); opacity: 0.5; }
+
+/* ------------------------------------------------------------ K1 picker */
+.kid-picker { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.kid-tiles {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.kid-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-height: 220px; padding: 20px;
+  border: 4px solid transparent; border-radius: 28px;
+  background: var(--c-surface); box-shadow: var(--shadow);
+  transition: transform 0.08s ease;
+}
+.kid-tile:active { transform: scale(0.97); border-color: var(--c-primary); }
+.kid-tile-avatar { font-size: 96px; line-height: 1.05; }
+.kid-tile-name { font-size: 1.5em; font-weight: 800; }
+.kid-tile-points { font-size: 1.3em; font-weight: 700; color: #7a5600; }
+.kid-parent-row { display: flex; justify-content: flex-end; margin-top: auto; }
+.kid-parent-btn { font-size: 0.9em; padding: 10px 20px; }
+
+/* ------------------------------------------------------------ empty / celebrate */
+.kid-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 32px 16px; text-align: center; }
+.kid-empty-emoji { font-size: 120px; line-height: 1; }
+.kid-empty-text, .kid-empty p { font-size: 1.6em; font-weight: 800; }
+
+.kid-celebrate {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 20px; border-radius: 28px; text-align: center;
+  background: linear-gradient(135deg, #fff1c2, #ffe0ec 50%, #dff3ff);
+  box-shadow: var(--shadow);
+}
+.kid-celebrate-emoji { font-size: 96px; line-height: 1; }
+.kid-celebrate-text { font-size: 1.8em; font-weight: 900; }
+.kid-celebrate-points { font-size: 1.3em; font-weight: 800; color: #7a5600; }
+
+.kid-bounce { animation: kid-bounce 1.2s ease-in-out infinite; }
+@keyframes kid-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* ------------------------------------------------------------ K2 cards */
+.kid-cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.kid-card {
+  display: flex; flex-direction: column; gap: 14px; justify-content: space-between;
+  width: 100%; min-height: 200px; padding: 20px;
+  border: 4px solid var(--kid-todo); border-radius: 28px;
+  background: var(--c-surface); box-shadow: var(--shadow);
+  text-align: left; font: inherit; color: inherit;
+}
+button.kid-card { cursor: pointer; }
+button.kid-card:active { transform: scale(0.98); }
+.kid-card-head { display: flex; align-items: center; gap: 14px; }
+.kid-card-emoji { font-size: 72px; line-height: 1; }
+.kid-card-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kid-card-label { font-size: 1.4em; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.kid-card-mins { color: var(--c-muted); font-weight: 600; }
+.kid-card-note { font-size: 0.9em; color: var(--c-muted); font-weight: 600; text-align: center; }
+.kid-card-status {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 88px; border-radius: 22px; padding: 12px;
+  font-size: 1.5em; font-weight: 900; text-align: center;
+}
+.kid-card-running { border-color: var(--kid-run); background: var(--c-warning-bg); }
+.kid-card-running .kid-card-status { background: var(--kid-run); color: #fff; }
+.kid-card-countdown { font-variant-numeric: tabular-nums; }
+.kid-card-waiting { border-color: var(--kid-wait); background: var(--kid-wait-bg); }
+.kid-card-waiting .kid-card-status { background: var(--kid-wait); color: #fff; }
+.kid-card-done { border-color: var(--kid-done); background: var(--c-success-bg); }
+.kid-card-done .kid-card-status { background: var(--kid-done); color: #fff; }
+
+.kid-actions { display: flex; justify-content: center; }
+.kid-shop-btn { min-width: 240px; }
+
+/* ------------------------------------------------------------ K3 timer */
+.kid-timer { display: flex; flex-direction: column; gap: 20px; flex: 1; }
+.kid-timer-main {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 24px 16px; border-radius: 28px; background: var(--c-surface); box-shadow: var(--shadow);
+  text-align: center;
+}
+.kid-timer-what { display: flex; align-items: center; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.kid-timer-emoji { font-size: 64px; line-height: 1; }
+.kid-timer-label { font-size: 1.5em; font-weight: 800; }
+.kid-timer-count {
+  font-size: clamp(72px, 18vw, 180px); font-weight: 900; line-height: 1;
+  font-variant-numeric: tabular-nums; color: var(--c-text);
+}
+.kid-timer-back { font-size: 1.3em; font-weight: 700; color: var(--c-muted); }
+.kid-progress { width: 100%; max-width: 640px; height: 24px; border-radius: 999px; background: #ecebe6; overflow: hidden; }
+.kid-progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--c-warning), var(--c-success)); transition: width 0.9s linear; }
+.kid-timer-up { background: var(--c-success-bg); border: 4px solid var(--kid-done); }
+.kid-timer-upmsg { font-size: clamp(48px, 10vw, 96px); font-weight: 900; color: #1f7343; }
+.kid-timer-actions {
+  display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: center;
+}
+.kid-timer-actions .btn { width: 100%; }
+.kid-stop { min-height: 72px; }
+
+/* ------------------------------------------------------------ K4 overlay */
+.kid-k4 {
+  position: fixed; inset: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(20, 24, 34, 0.55);
+  animation: al-fade 0.15s ease-out;
+  overflow: auto;
+}
+.kid-k4-box {
+  width: 100%; max-width: 520px; max-height: 100%; overflow: auto;
+  display: flex; flex-direction: column; gap: 16px; align-items: stretch;
+  padding: 24px; border-radius: 28px; background: var(--c-surface);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25); text-align: center;
+  animation: al-pop 0.15s ease-out;
+}
+.kid-k4-head { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.kid-k4-emoji { font-size: 80px; line-height: 1; }
+.kid-k4-label { font-size: 1.3em; font-weight: 800; }
+.kid-k4-ask { font-size: 1.3em; font-weight: 700; color: var(--c-muted); }
+.kid-k4-choices { display: flex; flex-direction: column; gap: 12px; }
+.kid-k4-choices .btn { width: 100%; }
+
+/* ------------------------------------------------------------ K5 shop */
+.kid-shop { display: flex; flex-direction: column; gap: 20px; }
+.kid-rewards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.kid-reward {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 20px; border-radius: 28px; background: var(--c-surface); box-shadow: var(--shadow);
+  text-align: center; border: 4px solid transparent;
+}
+.kid-reward-emoji { font-size: 80px; line-height: 1; }
+.kid-reward-name { font-size: 1.15em; font-weight: 800; line-height: 1.2; flex: 1; overflow-wrap: anywhere; }
+.kid-reward-price { font-size: 1.4em; font-weight: 900; color: #7a5600; }
+.kid-reward-need { font-weight: 700; color: var(--c-muted); }
+.kid-reward.is-cant { background: #efeee9; }
+.kid-reward.is-cant .kid-reward-emoji { filter: grayscale(0.85); opacity: 0.6; }
+.kid-reward.is-asked { border-color: var(--kid-wait); background: var(--kid-wait-bg); }
+.kid-ask { margin-top: 4px; }
+.kid-reward.is-cant .kid-ask { opacity: 0.55; box-shadow: none; }
+
+.kid-requests { padding: 16px 20px; border-radius: 28px; background: var(--c-surface); box-shadow: var(--shadow); }
+.kid-request-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.kid-request {
+  display: flex; align-items: center; gap: 12px; min-height: var(--tap);
+  padding: 6px 12px; border-radius: var(--radius-sm); background: var(--c-bg);
+}
+.kid-request-emoji { font-size: 40px; line-height: 1; }
+.kid-request-name { flex: 1; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.kid-request-status { font-weight: 800; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+.kid-request.is-asked .kid-request-status { background: var(--kid-wait-bg); color: #5a2ea6; }
+.kid-request.is-yes .kid-request-status { background: var(--c-success-bg); color: #1f7343; }
+.kid-request.is-no .kid-request-status { background: #ecebe6; color: var(--c-muted); }
+.kid-request.is-back .kid-request-status { background: #e3ecfd; color: var(--c-primary-dark); }
+
+/* ------------------------------------------------------------ layout tweaks */
+@media (max-width: 560px) {
+  .kid-bar-name { font-size: 1.2em; }
+  .kid-chip { font-size: 1.15em; padding: 8px 12px; }
+  .kid-cards { grid-template-columns: 1fr; }
+}
+/* Short landscape (tablet or laptop): tighter vertical spacing */
+@media (orientation: landscape) and (max-height: 700px) {
+  .kid-screen { gap: 14px; }
+  .kid-tile { min-height: 180px; }
+  .kid-tile-avatar { font-size: 80px; }
+  .kid-card { min-height: 170px; }
+  .kid-timer-main { padding: 16px; gap: 10px; }
+  .kid-timer-count { font-size: clamp(64px, 14vh, 140px); }
+  .kid-empty-emoji { font-size: 96px; }
+}
